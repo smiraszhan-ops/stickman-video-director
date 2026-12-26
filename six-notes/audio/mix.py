@@ -22,9 +22,9 @@ for i, (a, d) in enumerate(INS):
 for i, (t0, L) in enumerate(EV['whistles']):
     for k, w in enumerate(WN):
         x = whistle(SCALE[k], .62 if k == 5 else .4 if k < 5 else .5, .16, k + i * 9); x = x if L > .5 else lp(x, 2600, 1)
-        put('whi', x, t0 + w, .25 * L, [-.1, -.35, .3, .1][i]); put('night' if i else 'hall', x, t0 + w, (.17 if i else .1) * (L ** .55), [-.1, -.35, .3, .1][i])
+        put('whi', x, t0 + w, .165 * L, [-.1, -.35, .3, .1][i]); put('night' if i else 'hall', x, t0 + w, (.115 if i else .085) * (L ** .55), [-.1, -.35, .3, .1][i])
 for k in range(6): put('hall', whistle(SCALE[k], .3, .22, 70 + k), V(86.9) + .1 + k * .1, .012 * 4, -.3 + k * .12)
-x = whistle(SCALE[6], 1.05, .12, 99); put('whi', x, EV['seventh'], .27); put('hall', x, EV['seventh'], .22)
+x = whistle(SCALE[6], 1.05, .12, 99); put('whi', x, EV['seventh'], .125); put('hall', x, EV['seventh'], .095)
 for k in range(6): put('hall', whistle(SCALE[k], .26, .2, 80 + k), 160.5 + k * .13, .055, -.3 + k * .12)
 # ===== фон =====
 def circ_noise(a, b, seed): r = np.random.default_rng(seed); X = np.fft.rfft(r.standard_normal(N)); f = np.fft.rfftfreq(N, 1 / SR); X *= np.exp(-((np.log2(np.maximum(f, 1)) - np.log2(np.sqrt(a * b))) / (np.log2(b / a) / 2)) ** 2); return norm(np.fft.irfft(X, N))
