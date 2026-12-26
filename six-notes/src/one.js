@@ -1,0 +1,1 @@
+const C = require('./core'), { frameAt } = require('./shots'); const fs = require('fs'); const [out, ...a] = process.argv.slice(2); const sh = C.createCanvas(540 * a.length, 960), q = sh.getContext('2d'), c = C.createCanvas(1080, 1920); a.forEach((t, i) => { frameAt(c, +t); q.drawImage(c, i * 540, 0, 540, 960); }); fs.writeFileSync(out, sh.toBuffer('image/jpeg', 92));

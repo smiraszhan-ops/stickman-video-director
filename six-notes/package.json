@@ -1,0 +1,19 @@
+{
+  "name": "six-notes",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "private": true,
+  "scripts": {
+    "render": "node src/render.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/baloo-2": "^6.0.0",
+    "@fontsource/fira-sans-condensed": "^6.0.0",
+    "@fontsource/londrina-solid": "^6.0.0",
+    "@napi-rs/canvas": "^1.2.1"
+  }
+}
